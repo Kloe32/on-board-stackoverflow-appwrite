@@ -1,4 +1,4 @@
-import { Permission } from "node-appwrite";
+import { Permission, Role } from "node-appwrite";
 
 import { db, answerCollection } from "../name";
 import { tables } from "./config";
@@ -10,10 +10,11 @@ export default async function createAnswerCollection() {
       tableId: answerCollection,
       name: answerCollection,
       permissions: [
-        Permission.read("any"),
-        Permission.write("user"),
-        Permission.delete("user"),
-        Permission.update("user"),
+        Permission.read(Role.any()),
+        Permission.read(Role.users()),
+        Permission.write(Role.users()),
+        Permission.delete(Role.users()),
+        Permission.update(Role.users()),
       ],
       columns: [
         {
@@ -36,7 +37,7 @@ export default async function createAnswerCollection() {
         },
       ],
     });
-    console.log("Answer Collection Created!")
+    console.log("Answer Collection Created!");
   } catch (error) {
     console.log("Error Creating Answer Collection -->", error);
   }

@@ -1,4 +1,4 @@
-import { Permission } from "node-appwrite";
+import { Permission, Role } from "node-appwrite";
 
 import { db, commentCollection } from "../name";
 import { tables } from "./config";
@@ -10,11 +10,11 @@ export default async function createCommentCollection() {
       tableId: commentCollection,
       name: commentCollection,
       permissions: [
-        Permission.read("any"),
-        Permission.read("user"),
-        Permission.write("user"),
-        Permission.delete("user"),
-        Permission.update("user"),
+        Permission.read(Role.any()),
+        Permission.read(Role.users()),
+        Permission.write(Role.users()),
+        Permission.delete(Role.users()),
+        Permission.update(Role.users()),
       ],
       columns: [
         {

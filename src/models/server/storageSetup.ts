@@ -1,4 +1,4 @@
-import { Permission } from "node-appwrite";
+import { Permission, Role } from "node-appwrite";
 import { questionAttachmentBucket } from "../name";
 
 import { storage } from "./config";
@@ -13,11 +13,11 @@ export default async function getOrCreateStorage() {
         bucketId: questionAttachmentBucket,
         name: questionAttachmentBucket,
         permissions: [
-          Permission.read("any"),
-          Permission.read("user"),
-          Permission.write("user"),
-          Permission.delete("user"),
-          Permission.update("user"),
+          Permission.read(Role.any()),
+          Permission.read(Role.users()),
+          Permission.write(Role.users()),
+          Permission.delete(Role.users()),
+          Permission.update(Role.users()),
         ],
         fileSecurity: false,
         allowedFileExtensions: ["jpg", "png", "gif", "jpeg", "webp", "heic"],

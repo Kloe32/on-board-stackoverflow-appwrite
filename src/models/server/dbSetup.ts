@@ -1,8 +1,7 @@
 import { db } from "../name";
 import createAnswerCollection from "./answer.collection";
 import createCommentCollection from "./comment.collection";
-import createQeustionCollection from "./question.collection";
-import getOrCreateStorage from "./storage.collection";
+import createQuestionCollection from "./question.collection";
 import createVoteCollection from "./vote.collection";
 
 import { tables } from "./config";
@@ -18,7 +17,7 @@ export default async function getOrCreateDB() {
       await Promise.all([
         createAnswerCollection(),
         createCommentCollection(),
-        createQeustionCollection(),
+        createQuestionCollection(),
         createVoteCollection(),
       ]);
       console.log("Collections Created!");
