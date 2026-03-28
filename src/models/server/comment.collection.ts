@@ -19,31 +19,32 @@ export default async function createCommentCollection() {
       columns: [
         {
           key: "content",
-          type: "text",
+          type: "string",
           size: 10000,
-          require: true,
-        },
-        {
-          key: "type",
-          type: "enum",
-          element: ["answer", "question"],
-          require: true,
+          required: true,
         },
         {
           key: "authorId",
-          type: "varchar",
+          type: "string",
           size: 50,
-          require: true,
+          required: true,
         },
         {
           key: "typeId",
-          type: "varchar",
+          type: "string",
           size: 50,
-          require: true,
+          required: true,
         },
       ],
     });
-    console.log("Comment Collection Created!");
+    (await tables.createEnumColumn({
+      databaseId: db,
+      tableId: commentCollection,
+      key: "type",
+      elements: ["answer", "question"],
+      required: true,
+    }),
+      console.log("Comment Collection Created!"));
   } catch (error) {
     console.log("Error Creating Comment Collection -->", error);
   }

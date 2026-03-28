@@ -7,24 +7,43 @@ import createVoteCollection from "./vote.collection";
 import { tables } from "./config";
 
 export default async function getOrCreateDB() {
+  let dbCreatedNow = false;
+
   try {
     await tables.get({ databaseId: db });
     console.log("Database Connected!");
+    return tables;
   } catch (error) {
-    try {
-      await tables.create({ databaseId: db, name: db });
-      console.log("Database Created!");
-      await Promise.all([
-        createAnswerCollection(),
-        createCommentCollection(),
-        createQuestionCollection(),
-        createVoteCollection(),
-      ]);
-      console.log("Collections Created!");
-      console.log("Database Connected!");
-    } catch (error) {
-      console.log("Error Creating Database or Collection -->", error);
-    }
+    const code = (error as { code?: number }).code;
+    if (code !== 404) throw error;
+
+    await tables.create({ databaseId: db, name: db });
+    dbCreatedNow = true;
+    console.log("Database Created!");
   }
-  return tables;
+
+  try {
+    await Promise.all([
+      createAnswerCollection(),
+      createCommentCollection(),
+      createQuestionCollection(),
+      createVoteCollection(),
+    ]);
+
+    console.log("Collections Created!");
+    console.log("Database Connected!");
+    return tables;
+  } catch (error) {
+    if (dbCreatedNow) {
+      try {
+        await tables.delete({ databaseId: db });
+        console.log(
+          "Rollback: Database deleted due to collection setup failure.",
+        );
+      } catch (rollbackError) {
+        console.log("Rollback failed:", rollbackError);
+      }
+    }
+    throw error;
+  }
 }

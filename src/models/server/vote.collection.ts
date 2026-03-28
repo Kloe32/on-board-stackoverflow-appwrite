@@ -19,30 +19,34 @@ export default async function createVoteCollection() {
       columns: [
         {
           key: "voteById",
-          type: "varchar",
+          type: "string",
           size: 50,
-          require: true,
+          required: true,
         },
         {
           key: "typeId",
-          type: "varchar",
+          type: "string",
           size: 50,
-          require: true,
-        },
-        {
-          key: "type",
-          type: "enum",
-          elements: ["question", "answer"],
-          require: true,
-        },
-        {
-          key: "voteStatus",
-          type: "enum",
-          elements: ["upvoted", "downvoted"],
-          require: true,
+          required: true,
         },
       ],
     });
+    Promise.all([
+      tables.createEnumColumn({
+        databaseId: db,
+        tableId: VotesCollection,
+        key: "type",
+        elements: ["question", "answer"],
+        required: true,
+      }),
+      tables.createEnumColumn({
+        databaseId: db,
+        tableId: VotesCollection,
+        key: "voteStatus",
+        elements: ["upvoted", "downvoted"],
+        required: true,
+      }),
+    ]);
     console.log("Vote Collection Created");
   } catch (error) {
     console.log("Error Creating Vote Collection -->", error);

@@ -19,21 +19,21 @@ export default async function createAnswerCollection() {
       columns: [
         {
           key: "content",
-          type: "text",
+          type: "string",
           size: 10000,
-          require: true,
+          required: true,
         },
         {
           key: "questionId",
-          type: "varchar",
+          type: "string",
           size: 50,
-          require: true,
+          required: true,
         },
         {
           key: "authorId",
-          type: "varchar",
+          type: "string",
           size: 50,
-          require: true,
+          required: true,
         },
       ],
     });
